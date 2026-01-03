@@ -21,6 +21,19 @@ this.head.next = currentNode
 } else {
 this.head = buildNodes(value,price)    
 }
+},
+size(){
+let counter; 
+let currentNode;   
+if (this.head){
+counter = 1
+currentNode = this.head
+} else  {return console.log(0)} 
+while (currentNode.next !== null ) {
+currentNode = currentNode.next
+counter++    
+}
+console.log(counter)   
 }    
 }
 
