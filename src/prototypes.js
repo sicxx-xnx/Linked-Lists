@@ -12,6 +12,7 @@ currentNode = currentNode.next
 }   
 currentNode.next = buildNodes(value,price) 
 },
+
 prepend(value,price){
 let currentNode;    
 if (this.head !== null) {
@@ -22,6 +23,7 @@ this.head.next = currentNode
 this.head = buildNodes(value,price)    
 }
 },
+
 size(){
 let counter; 
 let currentNode;   
@@ -34,7 +36,24 @@ currentNode = currentNode.next
 counter++    
 }
 console.log(counter)   
-}    
+},
+gethead(){
+if (!this.head) {
+return undefined    
+}
+console.log(this.head)    
+},
+tail(){
+if (!this.head) {
+return undefined    
+}
+let currentNode = this.head;
+while (currentNode.next !== null ) {
+currentNode = currentNode.next  
+}
+return currentNode    
+},
+
 }
 
 
