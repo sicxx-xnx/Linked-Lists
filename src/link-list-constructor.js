@@ -1,13 +1,16 @@
+import { buildLinkListProto } from "./prototypes"
+
 export function buildLinkList(name){
-return {
-name:name,
-head:null    
+let list = Object.create(buildLinkListProto);
+list.name = name    
+list.head = null
+return list   
 }
-}
+
 export function buildNodes(name,price){
 return {
-name:name,
-price:price,
+name,
+price,
 next:null    
-}    
+}        
 }
