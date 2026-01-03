@@ -54,6 +54,73 @@ currentNode = currentNode.next
 return currentNode    
 },
 
+at(index){
+if (!this.head){
+return undefined   
+}
+let currentNode = this.head;
+let counter = 0
+while (currentNode !== null ) {
+if (counter === index) {
+return currentNode        
+}    
+currentNode = currentNode.next
+counter++
+}
+return undefined
+},
+
+pop(){
+if (!this.head){
+return undefined   
+}
+const removedNode = this.head
+this.head = removedNode.next
+return removedNode  
+},
+
+contain(value){
+if (!this.head){
+return false   
+}
+let currentNode = this.head;
+while (currentNode !== null ) {
+if (currentNode.name === value) {
+return true    
+}    
+currentNode = currentNode.next  
+}
+return false
+},
+
+findIndex(value){
+if (!this.head){
+return -1   
+}
+let currentNode = this.head;
+let counter = 0
+while (currentNode !== null ) {
+if (currentNode.name === value) {
+return counter        
+} 
+currentNode = currentNode.next
+counter++ 
+}
+return -1    
+},
+toString(){
+if (!this.head){
+return "no object"    
+}
+let string = ""
+let currentNode = this.head 
+while (currentNode !== null) {
+string += "(" + currentNode.name + " "+":"+" "+ currentNode.price + ")" + "->" 
+currentNode = currentNode.next   
+}
+string += " "+"null"
+return string
+}
 }
 
 
